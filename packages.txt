@@ -11,6 +11,7 @@ polkit
 foot
 fuzzel
 mako
+nnn
 
 # Wayland basics
 wl-clipboard
