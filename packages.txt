@@ -1,0 +1,43 @@
+# Compositor and session
+sway
+swaylock
+swayidle
+swaybg
+xdg-desktop-portal-wlr
+xdg-desktop-portal-gtk
+polkit
+
+# Your apps (configs you already have)
+foot
+fuzzel
+mako
+
+# Wayland basics
+wl-clipboard
+grim
+slurp
+brightnessctl
+
+# Audio
+pipewire
+pipewire-pulseaudio
+wireplumber
+pavucontrol
+
+# Fonts
+google-noto-sans-fonts
+google-noto-emoji-fonts
+jetbrains-mono-fonts
+
+# Networking and tools you'll want on a rebuild
+NetworkManager-tui
+git
+gh
+
+# Other
+firefox
+kubernetes1.37-client
+
+# Login
+greetd
+tuigreet

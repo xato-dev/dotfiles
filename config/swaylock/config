@@ -1,0 +1,32 @@
+# ~/.config/swaylock/config
+
+color=1c1c1c
+font=JetBrains Mono
+font-size=20
+indicator-radius=100
+indicator-thickness=10
+show-failed-attempts
+ignore-empty-password
+
+# Ring (outer circle) by state
+ring-color=3a3a3a
+ring-ver-color=c9a26d
+ring-wrong-color=e05a5a
+ring-clear-color=d9b86a
+key-hl-color=8fb45a
+bs-hl-color=e05a5a
+
+# Inside of the circle
+inside-color=1c1c1c
+inside-ver-color=1c1c1c
+inside-wrong-color=1c1c1c
+inside-clear-color=1c1c1c
+
+# Text
+text-color=d4d4d4
+text-ver-color=c9a26d
+text-wrong-color=e05a5a
+text-clear-color=d9b86a
+
+line-uses-inside
+separator-color=00000000

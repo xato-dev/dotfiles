@@ -1,0 +1,169 @@
+# ~/.config/sway/config — minimal dark Sway
+
+### Variables
+set $mod Mod4
+set $alt alt
+set $term footclient
+set $menu fuzzel
+
+font pango:JetBrains Mono 11
+
+### Look
+default_border pixel 1
+default_floating_border pixel 1
+gaps inner 10
+gaps outer 0
+focus_follows_mouse yes
+hide_edge_borders none
+
+# class                 border  bg      text    indicator child_border
+client.focused          #d0d0d0 #1a1a1a #e6e6e6 #d0d0d0   #d0d0d0
+client.focused_inactive #1c1c1c #111111 #808080 #1c1c1c   #1c1c1c
+client.unfocused        #1c1c1c #111111 #606060 #1c1c1c   #1c1c1c
+client.urgent           #803030 #803030 #ffffff #803030   #803030
+
+output * bg #0a0a0a solid_color
+
+### Monitors — names from: swaymsg -t get_outputs
+output DP-1 mode 2560x1440@144Hz position 0 0
+output DP-2 mode 2560x1440@144Hz position 2560 0
+
+### Input (change the layout if you're not on a UK keyboard)
+input type:keyboard {
+    xkb_layout gb
+    repeat_delay 250
+    repeat_rate 40
+}
+input type:touchpad {
+    tap enabled
+    natural_scroll enabled
+    dwt enabled
+}
+input type:pointer {
+    accel_profile flat
+    pointer_accel 0
+}
+
+### Autostart
+exec foot --server
+exec mako
+exec swayidle -w \
+    timeout 600 'swaylock -f -c 0a0a0a' \
+    timeout 900 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+    before-sleep 'swaylock -f -c 0a0a0a'
+
+### Key bindings
+bindsym $mod+Return exec $term
+bindsym $mod+space exec $menu
+bindsym $mod+q kill
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+e exec swaynag -t warning -m 'Exit sway?' -B 'Yes' 'swaymsg exit'
+bindsym $mod+Escape exec swaylock -f -c 0a0a0a
+floating_modifier $mod normal
+bindsym $mod+e exec foot -e nnn
+bindsym $mod+l exec swaylock
+
+# Focus
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# Move
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# Monitors: focus, and move the current workspace between them
+bindsym $mod+Ctrl+Left focus output left
+bindsym $mod+Ctrl+Right focus output right
+bindsym $mod+Ctrl+Shift+Left move workspace to output left
+bindsym $mod+Ctrl+Shift+Right move workspace to output right
+
+# Workspaces
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+0 workspace number 10
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+bindsym $mod+Shift+0 move container to workspace number 10
+
+# Layout
+bindsym $mod+b splith
+bindsym $mod+v splitv
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+d layout toggle split
+bindsym $mod+f fullscreen
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+Tab focus mode_toggle
+bindsym $mod+a focus parent
+
+# Title bar on demand: cycles none / title bar / thin border
+bindsym $mod+t border toggle
+
+# Scratchpad
+bindsym $mod+Shift+minus move scratchpad
+bindsym $mod+minus scratchpad show
+
+# Resize
+mode "resize" {
+    bindsym Left resize shrink width 20px
+    bindsym Down resize grow height 20px
+    bindsym Up resize shrink height 20px
+    bindsym Right resize grow width 20px
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+bindsym $mod+r mode "resize"
+
+# Media / brightness / screenshots
+bindsym XF86AudioRaiseVolume exec wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
+bindsym XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym XF86MonBrightnessUp exec brightnessctl set 5%+
+bindsym XF86MonBrightnessDown exec brightnessctl set 5%-
+bindsym Print exec mkdir -p "$HOME/Pictures/Screenshots" && f="$HOME/Pictures/Screenshots/$(date +%F_%H-%M-%S).png" && grim -g "$(slurp)" "$f" && wl-copy < "$f"
+bindsym Shift+Print exec mkdir -p "$HOME/Pictures/Screenshots" && f="$HOME/Pictures/Screenshots/$(date +%F_%H-%M-%S).png" && grim "$f" && wl-copy < "$f"
+
+### Bar
+bar {
+    position top
+    height 26
+    font pango:JetBrains Mono 11
+    status_command ~/.config/sway/status.sh
+    status_edge_padding 8
+    workspace_min_width 22
+    tray_output none
+
+    colors {
+        background #0a0a0a
+        statusline #b8b8b8
+        separator  #2e2e2e
+        #                  border  bg      text
+        focused_workspace  #262626 #262626 #e6e6e6
+        active_workspace   #161616 #161616 #b8b8b8
+        inactive_workspace #0a0a0a #0a0a0a #6a6a6a
+        urgent_workspace   #803030 #803030 #ffffff
+    }
+}
+
+# Fedora drop-ins (systemd/dbus env for portals, screen sharing etc.) — keep this
+include /etc/sway/config.d/*
+
+default_orientation horizontal
