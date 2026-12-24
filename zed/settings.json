@@ -23,4 +23,7 @@
     "light": "One Light",
     "dark": "Oxocarbon Dark (Variant I)",
   },
+  "file_types": {
+    "YAML": ["bu"]
+  }
 }
